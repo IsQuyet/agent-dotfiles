@@ -3,8 +3,7 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
-!/dotfiles.py
-!/test_dotfiles.py
+!/scripts/
 !/rules/
 !/roles/
 !/skills/

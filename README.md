@@ -7,16 +7,16 @@
 需要 Git、Python 3.12+，以及所需的客户端。新设备上将仓库克隆为 `~/.agents`，进入该目录执行：
 
 ```sh
-python -X utf8 dotfiles.py install
-python -X utf8 dotfiles.py check
+python -X utf8 scripts/dotfiles.py install
+python -X utf8 scripts/dotfiles.py check
 ```
 
 `install` 只新增缺失项，检测到已有文件需要替换时停止。如果机器原来已有 `.agents`，先核对并保留本机内容，在空目录检出候选进行比较，避免覆盖本机资产。更新仓库或已有规则时：
 
-1. `python -X utf8 dotfiles.py plan` 列出差异，核对目标位置、原件与候选内容。
-2. `python -X utf8 dotfiles.py apply <预览标识>` 重新核对预览，备份原件和候选，逐项安装。期间暂停其他对同一批文件的写入。
-3. `python -X utf8 dotfiles.py check` 核对文件与技能目录链接，一致时返回 0，有差异时返回 1。用新会话检查客户端加载情况。
-4. 如需回退，使用创建备份时的工具版本运行 `python -X utf8 dotfiles.py restore <snapshot-目录名>`。恢复原文件内容，移除本次创建且仍匹配的入口；遇到后续手改时停止。安装中断后可使用回执完整的快照。可能留下空目录。
+1. `python -X utf8 scripts/dotfiles.py plan` 列出差异，核对目标位置、原件与候选内容。
+2. `python -X utf8 scripts/dotfiles.py apply <预览标识>` 重新核对预览，备份原件和候选，逐项安装。期间暂停其他对同一批文件的写入。
+3. `python -X utf8 scripts/dotfiles.py check` 核对文件与技能目录链接，一致时返回 0，有差异时返回 1。用新会话检查客户端加载情况。
+4. 如需回退，使用创建备份时的工具版本运行 `python -X utf8 scripts/dotfiles.py restore <snapshot-目录名>`。恢复原文件内容，移除本次创建且仍匹配的入口；遇到后续手改时停止。安装中断后可使用回执完整的快照。可能留下空目录。
 
 默认使用各客户端标准配置目录。可在子命令前加 `--home <已存在的隔离目录>` 演练；要验证整个技能库，演练目录中也应有完整仓库副本。快照位于本机 `.agents/backups/agent-dotfiles/`，只用于恢复生成的入口。技能原件和规则源由 Git 管理。
 
@@ -37,4 +37,4 @@ python -X utf8 dotfiles.py check
 - Claude Code 提供三个原生任务角色，长期角色使用显式 Skill 或会话启动提示词。
 - Codex 使用共享规则和角色 Skill，保留既有原生代理设置。
 
-`python -B -X utf8 test_dotfiles.py -v` 在临时目录验证文件契约、链接、冲突保护和恢复。模型行为、权限效果与会话恢复另行评估。
+`python -B -X utf8 scripts/test_dotfiles.py -v` 在临时目录验证文件契约、链接、冲突保护和恢复。模型行为、权限效果与会话恢复另行评估。

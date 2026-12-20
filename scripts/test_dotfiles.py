@@ -25,8 +25,63 @@ class Environment(unittest.TestCase):
 
     def install(self):
         rows = self.changes()
-        d.apply(self.home, rows, d.fingerprint(self.home, rows))
-        return next((self.home / '.agents/backups/agent-dotfiles').iterdir()).name
+        return d.apply(self.home, self.files, rows, d.fingerprint(self.home, rows))
+
+    def test_sync_requires_initial_review(self):
+        with self.assertRaisesRegex(ValueError, '尚无同步基线'):
+            d.sync(self.home, self.files)
+        self.assertEqual((self.home / '.claude/CLAUDE.md').read_bytes(), b'personal\r\n')
+        self.assertFalse((self.home / d.STATE).exists())
+
+    def test_sync_updates_only_changed_files_and_restores_baseline(self):
+        first = self.install()
+        key = '.gemini/GEMINI.md'
+        updated = {**self.files, key: b'new rules'}
+        snapshot = d.sync(self.home, updated)
+        self.assertEqual((self.home / key).read_bytes(), updated[key])
+        backups = self.home / '.agents/backups/agent-dotfiles'
+        self.assertFalse((backups / snapshot / 'after/.claude/CLAUDE.md').exists())
+        self.assertIsNone(d.sync(self.home, updated))
+        self.assertEqual({p.name for p in backups.iterdir()}, {first, snapshot})
+        d.restore(self.home, updated, snapshot)
+        self.assertEqual(self.changes(), [])
+        self.assertIsNone(d.sync(self.home, self.files))
+        d.restore(self.home, self.files, first)
+        self.assertFalse((self.home / d.STATE).exists())
+
+    def test_sync_conflict_blocks_entire_batch(self):
+        self.install()
+        other = '.codex/AGENTS.md'
+        key = '.claude/CLAUDE.md'
+        path = self.home / key
+        path.write_bytes(b'hand edit')
+        updated = {**self.files, other: b'new codex', key: b'new claude'}
+        with self.assertRaisesRegex(ValueError, 'CLAUDE.md'):
+            d.sync(self.home, updated)
+        self.assertEqual(path.read_bytes(), b'hand edit')
+        self.assertEqual((self.home / other).read_bytes(), self.files[other])
+        path.unlink()
+        with self.assertRaisesRegex(ValueError, 'CLAUDE.md'):
+            d.sync(self.home, updated)
+        self.assertFalse(path.exists())
+        self.assertEqual(len(list((self.home / '.agents/backups/agent-dotfiles').iterdir())), 1)
+
+    def test_explicit_apply_resolves_conflict_and_remains_reversible(self):
+        self.install()
+        path = self.home / '.claude/CLAUDE.md'
+        path.write_bytes(b'personal change')
+        snapshot = self.install()
+        self.assertIsNone(d.sync(self.home, self.files))
+        d.restore(self.home, self.files, snapshot)
+        self.assertEqual(path.read_bytes(), b'personal change')
+        with self.assertRaisesRegex(ValueError, 'CLAUDE.md'):
+            d.sync(self.home, self.files)
+
+    def test_damaged_baseline_blocks_sync(self):
+        self.install()
+        (self.home / d.STATE).write_bytes(b'{')
+        with self.assertRaisesRegex(ValueError, '基线损坏'):
+            d.sync(self.home, self.files)
 
     def test_user_rules(self):
         common = d.source('rules/AGENTS.md')
@@ -91,7 +146,7 @@ class Environment(unittest.TestCase):
         token = d.fingerprint(self.home, self.changes())
         (self.home / '.claude/CLAUDE.md').write_bytes(b'manual changes')
         with self.assertRaises(ValueError):
-            d.apply(self.home, self.changes(), token)
+            d.apply(self.home, self.files, self.changes(), token)
         self.assertEqual((self.home / '.codex/AGENTS.md').read_bytes(), b'')
 
     def test_restore_preserves_later_edits(self):

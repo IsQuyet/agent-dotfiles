@@ -11,7 +11,17 @@ python -X utf8 scripts/dotfiles.py install
 python -X utf8 scripts/dotfiles.py check
 ```
 
-`install` 只新增缺失项，检测到已有文件需要替换时停止。如果机器原来已有 `.agents`，先核对并保留本机内容，在空目录检出候选进行比较，避免覆盖本机资产。更新仓库或已有规则时：
+`install` 只新增缺失项，检测到已有文件需要替换时停止。如果机器原来已有 `.agents`，先核对并保留本机内容，在空目录检出候选进行比较，避免覆盖本机资产。
+
+日常修改规则、角色或拉取仓库更新后，进入 `~/.agents` 执行：
+
+```sh
+python scripts/dotfiles.py sync
+```
+
+`sync` 对照上次成功安装的本机摘要检查所有目标。遇到外部手改、删除、受管清单变更或缺失基线时停止，先核对差异。通过后只备份、更新有变化的文件，校验全部入口，再记录新基线。内容一致时不写入，不产生备份。同步只处理本机入口，Git 提交和推送另行处理。
+
+首次替换旧配置或处理冲突时，先决定是否把手改保留到源文件。确认以仓库版本为准后按以下步骤操作：
 
 1. `python -X utf8 scripts/dotfiles.py plan` 列出差异，核对目标位置、原件与候选内容。
 2. `python -X utf8 scripts/dotfiles.py apply <预览标识>` 重新核对预览，备份原件和候选，逐项安装。期间暂停其他对同一批文件的写入。
@@ -23,7 +33,7 @@ python -X utf8 scripts/dotfiles.py check
 ## 维护边界
 
 - `rules/` 集中维护用户级规则。`AGENTS.md` 是三端共享正文，Codex 直接使用这份内容；Claude Code 和 Antigravity 分别追加 `CLAUDE.md` 和 `GEMINI.md` 的专属约定。
-- `roles/` 保存角色正文。修改规则或角色后，运行 `plan`、`apply` 和 `check` 同步本机入口，再开启新会话。安装工具按需生成副本，后台没有自动同步。
+- `roles/` 保存角色正文。修改规则或角色后运行 `sync`，再开启新会话。工具在本机 `.agents/.dotfiles-state.json` 保存受管内容摘要，恢复快照时一并回退；后台没有自动同步。
 - `skills/` 是共享启用目录。Claude Code 复用已有正确链接，空白环境在 Windows 创建目录联接，其他系统创建符号链接。已有独立目录或指向其他位置的链接需要用户核对。
 - 本地与第三方技能原件纳入版本管理，停用的技能留在 `library/`。个别技能包含原设备路径或额外依赖，按实际机器确认。自动更新另行规划。
 - Orca 托管的技能随 Orca 提供。工具状态、备份、缓存、账号、凭据、权限与会话历史不随仓库分发。生成的角色 Skill 也由 Git 忽略。

@@ -1,4 +1,4 @@
-"""个人 Agent 规则与角色：预览、安装、核对和恢复。Python 3.12+。"""
+"""个人 Agent 规则与角色：预览、安装、同步、核对和恢复。Python 3.12+。"""
 
 import argparse
 import hashlib
@@ -13,6 +13,7 @@ SESSION = ('lead', 'consultant')
 TASK = ('implementer', 'reviewer', 'researcher')
 CLAUDE_LINK = '.claude/skills'
 SHARED_SKILLS = '.agents/skills'
+STATE = '.agents/.dotfiles-state.json'
 
 
 def source(path):
@@ -93,6 +94,15 @@ def link_needed(home):
     raise ValueError(f'已有独立目录或其他链接，保留原状，请先核对：{link}')
 
 
+def digest(data):
+    return None if data is None else hashlib.sha256(data).hexdigest()
+
+
+def baseline(files):
+    hashes = {key: digest(content) for key, content in files.items()}
+    return json.dumps(hashes, sort_keys=True, indent=2).encode('utf-8')
+
+
 def changes(home, files):
     if link_needed(home):
         yield CLAUDE_LINK, None, SHARED_SKILLS.encode()
@@ -100,12 +110,15 @@ def changes(home, files):
         before = read(target(home, key))
         if before != content:
             yield key, before, content
+    # 本机基线与生成文件同批备份，回退时一并恢复。
+    old = read(target(home, STATE))
+    new = baseline(files)
+    if old != new:
+        yield STATE, old, new
 
 
 def fingerprint(home, rows):
     # 同时绑定目录、原件（含缺失与空文件的区别）和候选，避免误用旧预览。
-    def digest(data):
-        return None if data is None else hashlib.sha256(data).hexdigest()
     record = [(k, digest(a), digest(b)) for k, a, b in rows]
     return digest(json.dumps([str(home), record]).encode())[:16]
 
@@ -129,8 +142,8 @@ def replace(path, old, new):
         temp.unlink(missing_ok=True)
 
 
-def apply(home, rows, token):
-    if not rows or token != fingerprint(home, rows):
+def apply(home, files, rows, token):
+    if not rows or token != fingerprint(home, rows) or rows != list(changes(home, files)):
         raise ValueError('预览不匹配或没有变化，请重新预览。')
     base = target(home, '.agents/backups/agent-dotfiles')
     base.mkdir(parents=True, exist_ok=True)
@@ -151,10 +164,39 @@ def apply(home, rows, token):
             link = target(home, CLAUDE_LINK)
             link.parent.mkdir(parents=True, exist_ok=True)
             create_link(link, shared)
-        else:
+        elif key != STATE:
             replace(target(home, key), old, new)
-    if link_needed(home) or any(read(target(home, k)) != new for k, _, new in rows if k != CLAUDE_LINK):
-        raise ValueError('安装后核对失败，请检查备份。')
+    if link_needed(home) or any(read(target(home, k)) != v for k, v in files.items()):
+        raise ValueError('安装后核对失败，未更新基线，请检查备份。')
+    if rows[-1][0] == STATE:
+        replace(target(home, STATE), *rows[-1][1:])
+    if read(target(home, STATE)) != baseline(files):
+        raise ValueError('同步基线核对失败，请检查备份。')
+    return backup.name
+
+
+def sync(home, files):
+    rows = list(changes(home, files))
+    if not rows:
+        print('已同步，无需写入。')
+        return None
+    # 对照本机上次成功写入的摘要，而非仓库 HEAD；有冲突时整批停在备份之前。
+    previous = read(target(home, STATE))
+    if previous is None:
+        raise ValueError('尚无同步基线。新设备请先 install，已有配置请先 plan 并核对后 apply。')
+    try:
+        managed = json.loads(previous)
+    except (ValueError, UnicodeError) as error:
+        raise ValueError('同步基线损坏，请先 plan 并核对后 apply。') from error
+    if not isinstance(managed, dict) or set(managed) != set(files):
+        raise ValueError('受管清单已变化，请先 plan 并核对后 apply。')
+    conflicts = [key for key, old, _ in rows if key != STATE and
+                 (key == CLAUDE_LINK or old is None or managed[key] != digest(old))]
+    if conflicts:
+        raise ValueError('发现外部修改或删除，未写入。请核对后运行 plan：' + '、'.join(conflicts))
+    snapshot = apply(home, files, rows, fingerprint(home, rows))
+    print(f'已同步并核对 {sum(key != STATE for key, _, _ in rows)} 个入口。')
+    return snapshot
 
 
 def restore(home, files, snapshot):
@@ -162,7 +204,7 @@ def restore(home, files, snapshot):
         raise ValueError('需要备份目录名')
     backup = target(home, '.agents/backups/agent-dotfiles/' + snapshot)
     rows = []
-    for key in (CLAUDE_LINK, *files):
+    for key in (CLAUDE_LINK, *files, STATE):
         new = read(target(backup, 'after/' + key))
         if new is not None:
             rows.append((key, read(target(backup, 'before/' + key)), new))
@@ -194,6 +236,7 @@ def main():
     actions = parser.add_subparsers(dest='action')
     actions.add_parser('plan')
     actions.add_parser('check')
+    actions.add_parser('sync', help='按上次安装基线检查冲突，备份、同步并校验全部入口')
     actions.add_parser('install', help='首次接入，仅允许新增，已有差异须先预览')
     actions.add_parser('apply').add_argument('token')
     actions.add_parser('restore').add_argument('snapshot')
@@ -202,6 +245,9 @@ def main():
     if args.home == Path.home() and ROOT != home / '.agents':
         raise ValueError('默认接入要求仓库位于 ~/.agents，隔离演练请另传 --home。')
     files = render()
+    if args.action == 'sync':
+        sync(home, files)
+        return 0
     if args.action == 'restore':
         restore(home, files, args.snapshot)
         return 0
@@ -210,12 +256,12 @@ def main():
         if any(old is not None for _, old, _ in rows):
             raise ValueError('已有用户文件需要替换，请先运行 plan 核对。')
         if rows:
-            apply(home, rows, fingerprint(home, rows))
+            apply(home, files, rows, fingerprint(home, rows))
         return 0
     if args.action == 'apply':
-        apply(home, rows, args.token)
+        apply(home, files, rows, args.token)
         return 0
-    print(f'目标：{home}，共 {len(files)} 项，差异 {len(rows)} 项')
+    print(f'目标：{home}，共 {len(files)} 个文件、技能链接和本机基线，差异 {len(rows)} 项')
     for key, old, new in rows:
         if key == CLAUDE_LINK:
             print('新建目录链接', key, '->', SHARED_SKILLS)

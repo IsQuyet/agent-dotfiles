@@ -1,0 +1,36 @@
+# 根目录与各工具共享。只开放明确属于个人环境的资产。
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/dotfiles.py
+!/test_dotfiles.py
+!/rules/
+!/roles/
+!/skills/
+!/library/
+
+# Orca 随宿主版本管理的入口。
+/skills/orca-cli/
+/skills/orca-computer-use/
+/skills/orca-linear/
+/skills/orchestration/
+
+# 由角色源生成，避免把两份正文同时纳入 Git。
+/skills/role-lead/
+/skills/role-consultant/
+/skills/role-implementer/
+/skills/role-reviewer/
+/skills/role-researcher/
+
+__pycache__/
+*.py[cod]
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+credentials.json
+.DS_Store
+Thumbs.db

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# 技能原件按字节保存，避免平台换行转换影响上游校验。
+skills/** -text
+library/** -text

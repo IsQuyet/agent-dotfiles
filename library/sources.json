@@ -1,0 +1,390 @@
+{
+  "benchmark-agents": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": ".claude/skills/benchmark-agents"
+    },
+    "commit": "ae846c4e28296eadb00536f75649f4b54db2f8ed"
+  },
+  "benchmark-e2e": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": ".claude/skills/benchmark-e2e"
+    },
+    "commit": "ff251ab01845411c72ddd632cfd377dee9aa2109"
+  },
+  "benchmark-testing": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": ".claude/skills/benchmark-testing"
+    },
+    "commit": "c6490330603c9ad29d398ba3846cfdb2a68b0d5c"
+  },
+  "plugin-audit": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": ".claude/skills/plugin-audit"
+    },
+    "commit": "a5b9f7320a0b65ceacd6e7061f375606b5bd2cdc"
+  },
+  "release": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": ".claude/skills/release"
+    },
+    "commit": "2a1e58dfb63c064c2589c0c21b3e93c53728f8d5"
+  },
+  "vercel-plugin-eval": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": ".claude/skills/vercel-plugin-eval"
+    },
+    "commit": "c6490330603c9ad29d398ba3846cfdb2a68b0d5c"
+  },
+  "blockbench-animation": {
+    "source": "jasonjgardner/blockbench-mcp-project",
+    "sourceType": "github",
+    "sourceUrl": "https://github.com/jasonjgardner/blockbench-mcp-project.git",
+    "skillPath": "skills/blockbench-animation/SKILL.md",
+    "skillFolderHash": "24d7e9f4e3bb5e261d0b528b221c2e5b151e8c09",
+    "installedAt": "2026-05-26T10:11:35.039Z",
+    "updatedAt": "2026-05-26T10:11:35.039Z"
+  },
+  "blockbench-mcp-overview": {
+    "source": "jasonjgardner/blockbench-mcp-project",
+    "sourceType": "github",
+    "sourceUrl": "https://github.com/jasonjgardner/blockbench-mcp-project.git",
+    "skillPath": "skills/blockbench-mcp-overview/SKILL.md",
+    "skillFolderHash": "96c26bb7b5f949040901f4799a88fd8894b16c7a",
+    "installedAt": "2026-05-26T10:11:35.042Z",
+    "updatedAt": "2026-05-26T10:11:35.042Z"
+  },
+  "blockbench-modeling": {
+    "source": "jasonjgardner/blockbench-mcp-project",
+    "sourceType": "github",
+    "sourceUrl": "https://github.com/jasonjgardner/blockbench-mcp-project.git",
+    "skillPath": "skills/blockbench-modeling/SKILL.md",
+    "skillFolderHash": "0b949e4adaa2447fa61efa97247d6556a4f5b95a",
+    "installedAt": "2026-05-26T10:11:35.043Z",
+    "updatedAt": "2026-05-26T10:11:35.043Z"
+  },
+  "blockbench-plugins": {
+    "source": "jasonjgardner/blockbench-mcp-project",
+    "sourceType": "github",
+    "sourceUrl": "https://github.com/jasonjgardner/blockbench-mcp-project.git",
+    "skillPath": "skills/blockbench-development/SKILL.md",
+    "skillFolderHash": "b6f3d181749a293715a19b265a9ad8e98fe95b15",
+    "installedAt": "2026-05-26T10:11:35.045Z",
+    "updatedAt": "2026-05-26T10:11:35.045Z"
+  },
+  "blockbench-texturing": {
+    "source": "jasonjgardner/blockbench-mcp-project",
+    "sourceType": "github",
+    "sourceUrl": "https://github.com/jasonjgardner/blockbench-mcp-project.git",
+    "skillPath": "skills/blockbench-texturing/SKILL.md",
+    "skillFolderHash": "4da5d323d18bd506a10df42db0741df79e65561d",
+    "installedAt": "2026-05-26T10:11:35.046Z",
+    "updatedAt": "2026-05-26T10:11:35.046Z"
+  },
+  "blockbench-use": {
+    "source": "jasonjgardner/blockbench-mcp-project",
+    "sourceType": "github",
+    "sourceUrl": "https://github.com/jasonjgardner/blockbench-mcp-project.git",
+    "skillPath": "skills/blockbench-use/SKILL.md",
+    "skillFolderHash": "284573a04d213227496d51c7c3babdacdc1c0f28",
+    "installedAt": "2026-05-26T10:11:35.048Z",
+    "updatedAt": "2026-05-26T10:11:35.048Z"
+  },
+  "vercel-react-best-practices": {
+    "source": "vercel-labs/agent-skills",
+    "sourceType": "github",
+    "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+    "skillPath": "skills/react-best-practices/SKILL.md",
+    "skillFolderHash": "343db72180d05814949fef7d46be96b5c6ee86b3",
+    "installedAt": "2026-06-04T16:01:10.543Z",
+    "updatedAt": "2026-06-04T16:01:10.543Z"
+  },
+  "access-protected-vercel-deployment": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/access-protected-vercel-deployment"
+    },
+    "commit": "d0ac16707f8482e216cd49f7d3a2c85a6353698e"
+  },
+  "ai-gateway": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/ai-gateway"
+    },
+    "commit": "e4d4182eba9e81850516b4566b48d36318aa817b"
+  },
+  "bootstrap": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/bootstrap"
+    },
+    "commit": "995098537f34c1dd71965313fdedce2c2148a423"
+  },
+  "botid": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/botid"
+    },
+    "commit": "8a9039d656df8a3260bf6651a8e4c62af3d9294d"
+  },
+  "build-agents": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/build-agents"
+    },
+    "commit": "3124c6031dcd5b9bcba6c1ff4da1ccd9eb9c15e0"
+  },
+  "chat-sdk": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/chat-sdk"
+    },
+    "commit": "045b17eea6dfe6f9ec4b8c1a49f453d11491684f"
+  },
+  "client-side-security": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/client-side-security"
+    },
+    "commit": "250769d9353c3f38a7c41ce9b908d3ca80ab19db"
+  },
+  "create-a-backend": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/create-a-backend"
+    },
+    "commit": "d583f513020ba985889ce5d9fb745962f1480fe6"
+  },
+  "custom-metrics": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/custom-metrics"
+    },
+    "commit": "409701f2ec9a9c17955c07b58fe6ffce261ce472"
+  },
+  "daemons": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/daemons"
+    },
+    "commit": "e97fa111a298bd8114e5fe4af374af791a77d035"
+  },
+  "deploy-to-vercel": {
+    "source": "vercel-labs/agent-skills",
+    "sourceType": "github",
+    "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+    "skillPath": "skills/deploy-to-vercel/SKILL.md",
+    "skillFolderHash": "1378aa506439f26c809dbcfc61515cbd70f93d69",
+    "installedAt": "2026-06-04T16:01:10.539Z",
+    "updatedAt": "2026-06-04T16:01:10.539Z"
+  },
+  "domains": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/domains"
+    },
+    "commit": "be38f2a62047681c72f80c397b9c9da724710a09"
+  },
+  "eve": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/eve"
+    },
+    "commit": "09e9330f279b5ed62de7d225fdcdd1e9775178f3"
+  },
+  "flags-sdk": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/flags-sdk"
+    },
+    "commit": "810bf75a9f126e7132384d3e2d79a70aa1b7a98d"
+  },
+  "is-agentic": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/is-agentic"
+    },
+    "commit": "3b472643cbb1a42479d99b0c9a1d27b8bc84aaa7"
+  },
+  "knowledge-update": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/knowledge-update"
+    },
+    "commit": "b37cbacaaf866e5c6de89e170ad25c816f616798"
+  },
+  "marketplace": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/marketplace"
+    },
+    "commit": "34686376cd14157332be379a76da4881ecbd0279"
+  },
+  "microfrontends": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/microfrontends"
+    },
+    "commit": "50af4780eed8b2f69bc2290d20c670744f1e739c"
+  },
+  "offload-to-sandbox": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/offload-to-sandbox"
+    },
+    "commit": "3124c6031dcd5b9bcba6c1ff4da1ccd9eb9c15e0"
+  },
+  "queues": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/queues"
+    },
+    "commit": "6cf68f6637d4d267077f33c4ca58ad2390a985ca"
+  },
+  "runtime-cache": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/runtime-cache"
+    },
+    "commit": "bf258f5858324ec83fe965f1fad7299a988e9b29"
+  },
+  "vercel-agent": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/vercel-agent"
+    },
+    "commit": "ab63c7211b11e9a5d35dfe195df46f0c4a856db8"
+  },
+  "vercel-cli-with-tokens": {
+    "source": "vercel-labs/agent-skills",
+    "sourceType": "github",
+    "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+    "skillPath": "skills/vercel-cli-with-tokens/SKILL.md",
+    "skillFolderHash": "279c8760375cb6a47a4a8a312b652b0745c6d776",
+    "installedAt": "2026-06-04T16:01:10.551Z",
+    "updatedAt": "2026-06-04T16:01:10.551Z"
+  },
+  "vercel-connect": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/vercel-connect"
+    },
+    "commit": "be38f2a62047681c72f80c397b9c9da724710a09"
+  },
+  "vercel-firewall": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/vercel-firewall"
+    },
+    "commit": "8bb46159108f0cd6a749959b20c1411257411090"
+  },
+  "vercel-flags": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/vercel-flags"
+    },
+    "commit": "97ecd2504383b2e261460e03dea34fd58427d8ec"
+  },
+  "vercel-optimize": {
+    "source": "vercel-labs/agent-skills",
+    "sourceType": "github",
+    "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+    "skillPath": "skills/vercel-optimize/SKILL.md",
+    "skillFolderHash": "03963856dfe5de4b76db6ad91f5351b8564f4ebd",
+    "installedAt": "2026-06-04T16:01:10.553Z",
+    "updatedAt": "2026-06-04T16:01:10.553Z"
+  },
+  "vercel-react-native-skills": {
+    "source": "vercel-labs/agent-skills",
+    "sourceType": "github",
+    "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+    "skillPath": "skills/react-native-skills/SKILL.md",
+    "skillFolderHash": "8b4c6a51914e2111ab6f4f00cb81778652aa241d",
+    "installedAt": "2026-06-04T16:01:10.545Z",
+    "updatedAt": "2026-06-04T16:01:10.545Z"
+  },
+  "vercel-sandbox": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/vercel-sandbox"
+    },
+    "commit": "8f381b1b267ef2e6ddbf5aa8c609015a6e8efb50"
+  },
+  "vercel-schedules": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/vercel-schedules"
+    },
+    "commit": "5408ea30a572ba1759d7ac4dbeed46bb38fab770"
+  },
+  "vercel-services": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/vercel-services"
+    },
+    "commit": "750b4748ecf5f6092c64acf43d24b1e0e2df564b"
+  },
+  "vercel-tracing": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/vercel-tracing"
+    },
+    "commit": "c099fb0444c4d1cc41ac95359cd1fc99aa21b65e"
+  },
+  "workflow": {
+    "source": {
+      "kind": "github",
+      "repo": "vercel/vercel-plugin",
+      "path": "skills/workflow"
+    },
+    "commit": "c4ccc3626fbbf728555fd1f5e7501aa805e565af"
+  },
+  "writing-guidelines": {
+    "source": "vercel-labs/agent-skills",
+    "sourceType": "github",
+    "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+    "skillPath": "skills/writing-guidelines/SKILL.md",
+    "skillFolderHash": "17d954cadfb8dec50bf0c707c9e7634be9ae9fe8",
+    "installedAt": "2026-06-04T16:01:10.557Z",
+    "updatedAt": "2026-06-04T16:01:10.557Z"
+  }
+}

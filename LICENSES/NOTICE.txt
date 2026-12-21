@@ -1,0 +1,36 @@
+第三方技能及附带材料
+
+根目录 MIT 许可适用于本仓库的原创内容。以下第三方材料保留各自的版权和许可。
+版本标识为 GitHub 上的授权或内容核对依据，不代表所有技能都安装自该版本。
+
+启用的技能
+
+- Matt Pocock 和 Lauren Tan 的技能各自附有完整 MIT 声明，沿用各目录的 LICENSE。
+- skills/find-skills：vercel-labs/skills，MIT，见 vercel-skills.MIT。
+  技能内容对应 e4243fbf7d9398722024f62850ece90fa0d5c693，彼时 README 和 package.json 已声明 MIT。
+  许可原件来自 e173b8c88f2581cfdaa1b6767c6519a08155790e。
+
+停用的技能（各项来源以 library/sources.json 为准）
+
+- vercel-labs/agent-skills：MIT，见 vercel-agent-skills.MIT。保留技能中的原作者信息。
+  依据 4ec6f84b61cd3c931046c3e6e398f3ae7de372f7 的 README 授权。
+- jasonjgardner/blockbench-mcp-project：Apache-2.0，完整条款见 Apache-2.0.txt。
+  核对版本 ba7427564edeca6bc8a3fe6624580cc3980d72e5。本地使用 CRLF 换行，
+  blockbench-development 目录在此命名为 blockbench-plugins。
+- vercel/vercel-plugin：Apache-2.0，见 vercel-plugin.LICENSE 和 Apache-2.0.txt。
+  核对版本 8f381b1b267ef2e6ddbf5aa8c609015a6e8efb50；microfrontends 对应
+  50af4780eed8b2f69bc2290d20c670744f1e739c。嵌套的上游技能正文以 SKILL.upstream.md 保存。
+
+插件内嵌的上游材料（包括 upstream 目录及技能文档中的复用部分）
+
+- chat-sdk：vercel/chat，ecc16b457275b2819b694f39491bbd020a395b40，见 vercel-chat.MIT。
+- flags-sdk 和 vercel-flags：vercel/flags，见 vercel-flags.MIT。对应版本分别为
+  f2eaabea299b702cac026c33af3abeb0f7b40f36 和 3d388e657468da209196c7fdaa698f4de7066557。
+- eve：vercel/eve，f32038a7c1a0bcedc4c7c7b31e79f65f388a0bdd，见 Apache-2.0.txt 和 eve.NOTICE。
+  仅收录技能文档；随附的完整上游声明也描述了上游运行时组件。
+- vercel-sandbox：vercel/sandbox，c916ef2bba42cd017c88a1f51f65104350cdb84a。
+  Copyright 2025 Vercel Inc. 适用 Apache-2.0.txt。
+- workflow：vercel/workflow，18586f54bdfb9ce2f805f349d0464d07c8ec96ea。
+  Copyright 2025 Vercel Inc. 适用 Apache-2.0.txt。
+- is-agentic：按 vercel/vercel-plugin 公开收录版本的 Apache-2.0 声明列入，
+  适用范围限于该插件所含材料。
